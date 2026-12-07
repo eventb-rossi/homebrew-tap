@@ -7,7 +7,9 @@ cask "rodin@rc" do
 
   # The asset name carries the build qualifier (commit date + hash), which the
   # release tag does not, so the version is "<tag without v>,<qualifier>".
-  url "https://github.com/eventb-rossi/Rodin-Bundle/releases/download/v#{version.csv.first}/rodin-#{version.csv.first.split("-").first}.#{version.csv.second}-rossi-macosx.cocoa.#{arch}.zip"
+  # The asset name starts from the tag's x.y.z: hyphens_to_dots makes
+  # major_minor_patch stop before the tag's -NNNN suffix.
+  url "https://github.com/eventb-rossi/Rodin-Bundle/releases/download/v#{version.csv.first}/rodin-#{version.hyphens_to_dots.major_minor_patch}.#{version.csv.second}-rossi-macosx.cocoa.#{arch}.zip"
   name "Rodin Platform"
   name "Rodin Bundle"
   desc "IDE for formal modelling and verification with Event-B"

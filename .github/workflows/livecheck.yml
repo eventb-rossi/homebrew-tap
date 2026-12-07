@@ -276,8 +276,10 @@ jobs:
           old="$(jq -r '.[0].version.current' <<<"$json")"
           new="$(jq -r '.[0].version.latest' <<<"$json")"
           # <tag without v>,<qualifier>; refuse anything else rather than
-          # write a version the url template cannot resolve.
-          [[ "$new" =~ ^[0-9]+(\.[0-9]+)+-[0-9]{4}(\.[0-9]+)?(-rc[0-9]+)?,[0-9]+-[0-9a-f]+$ ]]
+          # write a version the url template cannot resolve. The template takes
+          # the asset's base version as the tag's major.minor.patch, so the tag
+          # must start with exactly three components.
+          [[ "$new" =~ ^[0-9]+\.[0-9]+\.[0-9]+-[0-9]{4}(\.[0-9]+)?(-rc[0-9]+)?,[0-9]+-[0-9a-f]+$ ]]
           ver="${new%%,*}"
           tag="v$ver"
           branch="bump-$CASK-$ver"
