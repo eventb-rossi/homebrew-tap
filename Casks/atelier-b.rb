@@ -16,7 +16,7 @@ cask "atelier-b" do
   livecheck do
     url "https://www.atelierb.eu/en/atelier-b-support-maintenance/download-atelier-b/"
     strategy :page_match do |page|
-      page.scan(/atelierb-free-(\d+(?:\.\d+)+)-macos-arm64\.dmg/i).flatten
+      page.scan(/atelierb-free-(\d+(?:\.\d+)+(?:p\d+)?)-macos-arm64\.dmg/i).flatten
     end
   end
 
