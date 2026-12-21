@@ -26,6 +26,7 @@ cask "atelier-b" do
 
   zap trash: [
     "~/.atelierb",
+    "~/Library/Preferences/com.clearsy.Atelier B Community Edition*.plist",
     "~/Library/Preferences/com.clearsy.AtelierB*.plist",
     "~/Library/Saved Application State/com.clearsy.AtelierB*.savedState",
   ]
